@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Publier une Annonce{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/publier_annonce.css' %}">
+{% endblock %}
+
+{% block content %}
+    {%if success%}
+    <div class="alert alert-success" role="alert">
+        <p>Annonce a bien etre enregistrer</p>
+    </div>
+    {%endif%}
+    <h1>Publier une Annonce</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Publier</button>
+    </form>
+{% endblock %}
+

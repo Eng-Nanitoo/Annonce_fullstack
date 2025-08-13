@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Liste des Annonces{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/liste_annonces.css' %}">
+{% endblock %}
+
+{% block javascript %}
+{% endblock %}
+
+{% block content %}
+    {% if annonces %}
+        <section class="articles">
+            {%for annonce in annonces%}
+                <article>
+                    {%if annonce.image%}
+                    <figure>
+                        <img src="{{ annonce.image.url }}" alt="{{ annonce.titre }}" >
+                    </figure>
+                    {%endif%}
+                    <div class="title-categorie">
+                        <h2>{{annonce.titre}}</h2>
+                        <p class="categorie">{{annonce.categorie.nom}}</p>
+                    </div>
+                    <p>{{annonce.description}}</p>
+                    <p><strong>{{annonce.prix}} MRU</strong></p>
+                    <form action="." method="POST">
+                        {%csrf_token%}
+                        <input type="hidden" name="annonce_id" value="{{annonce.id}}">
+                        <select name="statut" id="statut" onchange="this.form.submit()">
+                            <option value="rejetée">Rejetée</option>
+                            <option value="validée">Validée</option>
+                        </select>
+                    </form>
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <p style="text-align: center">Aucune annonce disponible.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+{% load django_bootstrap5 %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/connexion.css' %}">
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+</head>
+<body>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h1>Connexion</h1>
+        <div>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+
+        </div>
+        <div>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+        <p>
+            Vous n'avez pas de compte ? <a href="{% url 'inscription' %}">Inscrivez-vous</a>
+        </p>
+    </form>
+</body>
+</html>

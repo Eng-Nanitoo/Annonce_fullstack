@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ajouter une Categorie{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/ajouter_categorie.css' %}">
+{% endblock %}
+
+{% block content %}
+    {%if success%}
+    <div class="alert alert-success" role="alert">
+        <p>Categorie a bien etre enregistrer</p>
+    </div>
+    {%endif%}
+    <h1>Ajouter une Categorie</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Publier</button>
+    </form>
+{% endblock %}

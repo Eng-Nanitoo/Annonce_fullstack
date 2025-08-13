@@ -1,0 +1,58 @@
+{% load django_bootstrap5 %}
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Plateforme Annonces{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    {% block css %}{% endblock %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+</head>
+<body>
+    <header>
+        <div class="logo display-6 d-flex">
+            <h1><a href="/annonces/">Plateforme Annonces</a></h1>
+        </div>
+        <nav>
+            <section id="main-nav">
+                {%if user.role == 'client'%}
+                <a href="/annonces/publier/">Publier Annonce</a>
+                <a href="/annonces/utilisateur/">Mes Annonces</a>
+                {%else%}
+                <a href="/annonces/admin/">Annonces</a>
+                <a href="/annonces/categorie/">Ajouter Categorie</a>
+                {%endif%}
+                <a href="/auth/deconnexion/">Logout</a>
+            </section>
+
+            <div class="dropdown-icon">
+                <i class='bx bx-menu-alt-left'></i>
+            </div>
+
+            <section class="navDropDown">
+                {%if user.role == 'client'%}
+                <a href="/annonces/publier/">Publier Annonce</a>
+                <a href="/annonces/utilisateur/">Mes Annonces</a>
+                {%else%}
+                <a href="/annonces/admin/">Annonces</a>
+                <a href="/annonces/categorie/">Ajouter Categorie</a>
+                {%endif%}
+                <a href="/auth/deconnexion/"><i class='bx bx-log-out' style="margin-right: 10px;"></i> Logout</a>
+            </section>
+        </nav>
+    </header>
+    <main>
+        {%block content%}{%endblock%}
+    </main>
+
+    <footer>
+        <p>@copyright reserved for <a href="mailto:nani280224@gmail.com">nani280224@gmail.com</a></p>
+    </footer>
+
+    <script src="{%static 'js/script.js'%}"></script>
+</body>
+</html>

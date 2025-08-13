@@ -1,0 +1,70 @@
+.articles {
+    width: 40%;
+    margin: 0 auto;
+    padding: 20px;
+}
+.articles article {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #e8e8e8;
+    border-radius: 5px;
+    background-color: white;
+    box-shadow: 0 2px 15px #ebebeb;
+}
+.articles article .title-categorie h2 {
+    font-size: clamp(1.1rem,2vw,1.5em);
+    margin-bottom: 0;
+}
+.articles article .title-categorie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.articles article .title-categorie p {
+    font-size: clamp(.5rem,1.5vw,1.1em);
+    background-color: rgb(4, 107, 251);
+    padding: 3px;
+    border-radius: 19px;
+    font-weight: bold;
+    color: #fff;
+}
+.articles article p {
+    margin-block: 5px;
+    font-size: clamp(0.9rem,1.5vw,1.2em);
+    color: #555;
+}
+
+.articles article figure img{
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+}
+
+@media (max-width: 468px) {
+    .articles {
+        width: 80%;
+    }
+    .articles article h2 {
+        font-size: clamp(1rem,2vw,1.3em);
+    }
+    .articles article p {
+        font-size: clamp(0.8rem,1.5vw,1.1em);
+    }
+
+    .articles article figure img {
+        height: 200px;
+    }
+    
+}
+@media (max-width > 469px) and ( max-width < 768px) {
+    .articles {
+        width: 80%;
+    }
+    .articles article h2 {
+        font-size: clamp(1rem,2vw,1.3em);
+    }
+    .articles article p {
+        font-size: clamp(0.8rem,1.5vw,1.1em);
+    }
+    
+}

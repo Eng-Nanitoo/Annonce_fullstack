@@ -1,0 +1,70 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+form {
+    width: 28%;
+}
+form h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+form input ,form select{
+    width: 100%;
+    padding: 5px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #e8e8e8;
+}
+form ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+form ul li,form span {
+    margin-bottom: 10px;
+    font-size: clamp(0.75rem,1.5vw,.9em);
+}
+form button {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-block: 5px;
+}
+
+
+@media (min-width:901px) and (max-width: 1200px) {
+    form{
+        width: 40%;
+    }
+    
+}
+
+@media (min-width: 469px) and (max-width: 900px) {
+    form{
+        width: 60%;
+    }
+}
+
+@media (max-width: 468px) {
+    form{
+        width: 75%;
+    }
+    form h1 {
+        font-size: clamp(1.2rem,2vw,1.5em);
+    }
+    form input, form button {
+        font-size: clamp(0.9rem,1.5vw,1.2em);
+    }
+    
+}
